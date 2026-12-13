@@ -4,24 +4,21 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
 
-  /* theme: saved choice, default is dark purple */
-  root.dataset.theme = localStorage.getItem('theme') || 'dark';
+  /* theme */
+  try { root.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) { root.dataset.theme = 'dark'; }
   $('#themeBtn').addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
-    localStorage.setItem('theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
   /* mobile menu */
   const menuBtn = $('#menuBtn'), links = $('#links');
-  const setMenu = open => {
-    links.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', open);
-  };
+  const setMenu = open => { links.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
   menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
   $$('#links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-  /* typing effect in the aron.js editor */
+  /* typing effect */
   const lines = [
     [['k', 'const '], ['', 'aron = {']],
     [['', '  program: '], ['s', '"BSIT"'], ['', ',']],
@@ -37,18 +34,12 @@
     const tick = () => {
       if (li >= lines.length) return;
       const [cls, text] = lines[li][si];
-      if (ci === 0) {
-        cur = document.createElement('span');
-        cur.className = cls;
-        out.appendChild(cur);
-      }
+      if (ci === 0) { cur = document.createElement('span'); cur.className = cls; out.appendChild(cur); }
       cur.textContent += text[ci++];
       let delay = 38 + Math.random() * 40;
       if (ci >= text.length) {
         ci = 0; si++;
-        if (si >= lines[li].length) {
-          li++; si = 0; out.append('\n'); delay = 280;
-        }
+        if (si >= lines[li].length) { li++; si = 0; out.append('\n'); delay = 280; }
       }
       setTimeout(tick, delay);
     };
@@ -58,16 +49,12 @@
   /* scroll reveal */
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-      });
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
     }, { threshold: .15 });
     $$('.reveal').forEach(el => io.observe(el));
-  } else {
-    $$('.reveal').forEach(el => el.classList.add('visible'));
-  }
+  } else $$('.reveal').forEach(el => el.classList.add('visible'));
 
-  /* scroll progress, nav shadow, back-to-top, education line */
+  /* progress, nav, back-to-top, timeline */
   const bar = $('#progress'), nav = $('#nav'), toTop = $('#toTop'), tl = $('.timeline');
   const onScroll = () => {
     const max = root.scrollHeight - innerHeight;
@@ -86,9 +73,7 @@
   const navLinks = $$('#links a');
   const spy = new IntersectionObserver(entries => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
-        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-      }
+      if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main section').forEach(s => spy.observe(s));
@@ -106,21 +91,19 @@
     });
   }));
 
-  /* 3D tilt on cards (mouse only) */
+  /* 3D tilt on cards */
   if (!reduce && matchMedia('(hover:hover)').matches) {
     cards.forEach(card => {
       card.addEventListener('mousemove', e => {
         const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5;
-        const y = (e.clientY - r.top) / r.height - .5;
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         card.style.transform = `perspective(700px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
       });
       card.addEventListener('mouseleave', () => card.style.transform = '');
     });
   }
 
-
-  /* lightweight animated particle background; respects reduced-motion settings */
+  /* particle background (visible in dark and light themes) */
   if (!reduce) {
     const canvas = document.createElement('canvas');
     canvas.id = 'particleCanvas';
@@ -130,40 +113,42 @@
     if (ctx) {
       let width = 0, height = 0, particles = [], raf = 0;
       const colors = ['190, 193, 200', '235, 236, 239', '125, 129, 137'];
+      const dark = () => root.dataset.theme !== 'light';
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        width = window.innerWidth; height = window.innerHeight;
+        width = innerWidth; height = innerHeight;
         canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const count = Math.min(65, Math.max(22, Math.floor(width / 20)));
-        particles = Array.from({length: count}, () => ({
-          x: Math.random()*width, y: Math.random()*height,
-          vx: (Math.random()-.5)*.32, vy: (Math.random()-.5)*.32,
-          r: Math.random()*1.7+.6, c: colors[Math.floor(Math.random()*colors.length)]
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width, y: Math.random() * height,
+          vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32,
+          r: Math.random() * 1.7 + .6, c: colors[Math.floor(Math.random() * colors.length)]
         }));
       };
       const draw = () => {
         ctx.clearRect(0, 0, width, height);
-        const maxDist = width < 600 ? 85 : 125;
-        for (let i=0; i<particles.length; i++) {
-          const p=particles[i]; p.x+=p.vx; p.y+=p.vy;
-          if(p.x < -5) p.x=width+5; if(p.x > width+5) p.x=-5;
-          if(p.y < -5) p.y=height+5; if(p.y > height+5) p.y=-5;
-          ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-          ctx.fillStyle=`rgba(${p.c},.7)`; ctx.fill();
-          for(let j=i+1;j<particles.length;j++){
-            const q=particles[j], dx=p.x-q.x, dy=p.y-q.y, d=Math.hypot(dx,dy);
-            if(d<maxDist){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
-              ctx.strokeStyle=`rgba(175,179,187,${(1-d/maxDist)*.12})`;ctx.lineWidth=.7;ctx.stroke();}
+        const maxDist = width < 600 ? 85 : 125, d0 = dark();
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i]; p.x += p.vx; p.y += p.vy;
+          if (p.x < -5) p.x = width + 5; if (p.x > width + 5) p.x = -5;
+          if (p.y < -5) p.y = height + 5; if (p.y > height + 5) p.y = -5;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${d0 ? p.c : '70, 73, 80'},.6)`; ctx.fill();
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < maxDist) {
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(${d0 ? '175,179,187' : '70,73,80'},${(1 - d / maxDist) * (d0 ? .12 : .2)})`;
+              ctx.lineWidth = .7; ctx.stroke();
+            }
           }
         }
-        raf=requestAnimationFrame(draw);
+        raf = requestAnimationFrame(draw);
       };
       resize(); draw();
-      addEventListener('resize', resize, {passive:true});
-      document.addEventListener('visibilitychange',()=>{
-        if(document.hidden){cancelAnimationFrame(raf)} else {cancelAnimationFrame(raf);draw()}
-      });
+      addEventListener('resize', resize, { passive: true });
+      document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) draw(); });
     }
   }
 })();
