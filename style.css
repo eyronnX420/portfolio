@@ -138,96 +138,18 @@ section{padding:4rem 5vw}
 .reveal,.name span,.hero h2,.hero .lead,.hero .btns{opacity:1;transform:none}
 .title::after{transform:scaleX(1)}
 #particleCanvas{display:none}}
-/* ===== PREMIUM SCROLL ANIMATIONS ===== */
-
+/* =====================================
+   REPEATABLE STAGGERED SCROLL ANIMATIONS
+===================================== */
 @media (prefers-reduced-motion: no-preference) {
-
   .scroll-animate {
     opacity: 0;
-    translate: 0 40px;
-    transition:
-      opacity .8s ease,
-      translate .8s cubic-bezier(.2,.8,.2,1),
-      scale .8s ease;
-    transition-delay: var(--delay, 0ms);
-  }
-
-  .scroll-animate.visible {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-  }
-
-  /* ABOUT ME */
-
-  #about.scroll-animate {
-    translate: -50px 0;
-  }
-
-  #about.scroll-animate.visible {
-    translate: 0 0;
-  }
-
-  /* SKILLS */
-
-  .skill.scroll-animate {
     translate: 0 35px;
-    scale: .92;
-  }
-
-  .skill.scroll-animate.visible {
-    translate: 0 0;
-    scale: 1;
-  }
-
-  /* PROJECTS */
-
-  .card.scroll-animate {
-    translate: 0 45px;
-    scale: .95;
-  }
-
-  .card.scroll-animate.visible {
-    translate: 0 0;
-    scale: 1;
-  }
-
-  /* EDUCATION */
-
-  .step.scroll-animate {
-    translate: -40px 0;
-  }
-
-  .step.scroll-animate.visible {
-    translate: 0 0;
-  }
-
-  /* CONTACT */
-
-  #contact.scroll-animate {
-    translate: 0 40px;
-  }
-
-  #contact.scroll-animate.visible {
-    translate: 0 0;
-  }
-
-}
-/* ===== STAGGERED SCROLL EFFECT ===== */
-
-@media (prefers-reduced-motion: no-preference) {
-
-  .scroll-animate {
-    opacity: 0;
-    transform: none;
-    translate: 0 35px;
-    scale: .96;
-
+    scale: .97;
     transition:
       opacity .7s ease,
       translate .7s cubic-bezier(.2,.8,.2,1),
       scale .7s ease;
-
     transition-delay: var(--delay, 0ms) !important;
   }
 
@@ -237,19 +159,7 @@ section{padding:4rem 5vw}
     scale: 1;
   }
 
-  /* Skills */
-  .skills .skill.scroll-animate {
-    transition:
-      opacity .7s ease,
-      translate .7s ease,
-      scale .7s ease,
-      box-shadow .25s,
-      border-color .25s !important;
-
-    transition-delay: var(--delay, 0ms) !important;
-  }
-
-  /* About Me */
+  /* About Me paragraphs enter from the left, one after another. */
   #about .about-grid p.scroll-animate {
     translate: -35px 0;
     scale: 1;
@@ -259,7 +169,29 @@ section{padding:4rem 5vw}
     translate: 0 0;
   }
 
-  /* Education */
+  /* Skill cards keep their stagger timing while retaining hover effects. */
+  .skills .skill.scroll-animate {
+    transition:
+      opacity .7s ease,
+      translate .7s cubic-bezier(.2,.8,.2,1),
+      scale .7s ease,
+      box-shadow .25s,
+      border-color .25s !important;
+    transition-delay: var(--delay, 0ms) !important;
+  }
+
+  /* Project cards enter in sequence. */
+  .projects .card.scroll-animate {
+    translate: 0 40px;
+    scale: .96;
+  }
+
+  .projects .card.scroll-animate.visible {
+    translate: 0 0;
+    scale: 1;
+  }
+
+  /* Education timeline items slide in from the left. */
   .step.scroll-animate {
     translate: -35px 0;
     scale: 1;
@@ -267,5 +199,50 @@ section{padding:4rem 5vw}
 
   .step.scroll-animate.visible {
     translate: 0 0;
+  }
+}
+
+/* =====================================
+   PROJECT AND CONTACT ICONS
+===================================== */
+.project-title {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.project-title i {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: 1.1rem;
+  transition: transform .3s ease, color .3s ease;
+}
+
+.card:hover .project-title i {
+  transform: scale(1.16);
+  color: var(--hi);
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+}
+
+.contact-link i {
+  width: 1.15rem;
+  text-align: center;
+  font-size: 1.08rem;
+  transition: transform .25s ease;
+}
+
+.contact-link:hover i {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  #contact .contact-link {
+    justify-content: center;
   }
 }
