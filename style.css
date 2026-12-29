@@ -213,3 +213,59 @@ section{padding:4rem 5vw}
   }
 
 }
+/* ===== STAGGERED SCROLL EFFECT ===== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .scroll-animate {
+    opacity: 0;
+    transform: none;
+    translate: 0 35px;
+    scale: .96;
+
+    transition:
+      opacity .7s ease,
+      translate .7s cubic-bezier(.2,.8,.2,1),
+      scale .7s ease;
+
+    transition-delay: var(--delay, 0ms) !important;
+  }
+
+  .scroll-animate.visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  /* Skills */
+  .skills .skill.scroll-animate {
+    transition:
+      opacity .7s ease,
+      translate .7s ease,
+      scale .7s ease,
+      box-shadow .25s,
+      border-color .25s !important;
+
+    transition-delay: var(--delay, 0ms) !important;
+  }
+
+  /* About Me */
+  #about .about-grid p.scroll-animate {
+    translate: -35px 0;
+    scale: 1;
+  }
+
+  #about .about-grid p.scroll-animate.visible {
+    translate: 0 0;
+  }
+
+  /* Education */
+  .step.scroll-animate {
+    translate: -35px 0;
+    scale: 1;
+  }
+
+  .step.scroll-animate.visible {
+    translate: 0 0;
+  }
+}
