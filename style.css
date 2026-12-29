@@ -138,111 +138,179 @@ section{padding:4rem 5vw}
 .reveal,.name span,.hero h2,.hero .lead,.hero .btns{opacity:1;transform:none}
 .title::after{transform:scaleX(1)}
 #particleCanvas{display:none}}
+
 /* =====================================
-   REPEATABLE STAGGERED SCROLL ANIMATIONS
+   SLOW, REPEATABLE SCROLL REVEALS
 ===================================== */
 @media (prefers-reduced-motion: no-preference) {
   .scroll-animate {
     opacity: 0;
-    translate: 0 35px;
-    scale: .97;
+    transform: none;
+    translate: 0 20px;
     transition:
-      opacity .7s ease,
-      translate .7s cubic-bezier(.2,.8,.2,1),
-      scale .7s ease;
-    transition-delay: var(--delay, 0ms) !important;
+      opacity 1.25s ease,
+      translate 1.25s cubic-bezier(.22, .75, .25, 1);
+    transition-delay: 0ms;
   }
 
   .scroll-animate.visible {
     opacity: 1;
     translate: 0 0;
-    scale: 1;
+    transition-delay: var(--reveal-delay, 0ms);
   }
 
-  /* About Me paragraphs enter from the left, one after another. */
-  #about .about-grid p.scroll-animate {
-    translate: -35px 0;
-    scale: 1;
-  }
-
-  #about .about-grid p.scroll-animate.visible {
-    translate: 0 0;
-  }
-
-  /* Skill cards keep their stagger timing while retaining hover effects. */
-  .skills .skill.scroll-animate {
-    transition:
-      opacity .7s ease,
-      translate .7s cubic-bezier(.2,.8,.2,1),
-      scale .7s ease,
-      box-shadow .25s,
-      border-color .25s !important;
-    transition-delay: var(--delay, 0ms) !important;
-  }
-
-  /* Project cards enter in sequence. */
-  .projects .card.scroll-animate {
-    translate: 0 40px;
-    scale: .96;
-  }
-
-  .projects .card.scroll-animate.visible {
-    translate: 0 0;
-    scale: 1;
-  }
-
-  /* Education timeline items slide in from the left. */
-  .step.scroll-animate {
-    translate: -35px 0;
-    scale: 1;
-  }
-
-  .step.scroll-animate.visible {
-    translate: 0 0;
+  /* Keep the heading underline synchronized with its reveal. */
+  .scroll-animate.visible .title::after,
+  .title.scroll-animate.visible::after {
+    transform: scaleX(1);
   }
 }
 
 /* =====================================
-   PROJECT AND CONTACT ICONS
+   EVEN PROJECT CARD GRID
 ===================================== */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 370px;
+  align-items: stretch;
+  gap: 1.2rem;
+}
+
+.projects .card {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1.45rem 3.25rem minmax(0, 1fr) 2.45rem 1.5rem;
+  align-content: stretch;
+  gap: .65rem;
+  padding: 1.3rem;
+}
+
+.project-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  max-width: 100%;
+  min-width: 0;
+  height: 1.45rem;
+  padding: .12rem .65rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 500 .68rem var(--mono);
+  color: var(--accent);
+  border: 1px solid var(--hi);
+  border-radius: 99px;
+}
+
+.project-kicker.is-empty {
+  visibility: hidden;
+  border-color: transparent;
+}
+
 .project-title {
   display: flex;
   align-items: center;
-  gap: .75rem;
+  gap: .7rem;
+  min-width: 0;
+  min-height: 3.25rem;
+  margin: 0;
+  font-size: 1.16rem;
+  line-height: 1.25;
+  color: var(--accent);
 }
 
 .project-title i {
-  flex: 0 0 auto;
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  text-align: center;
   color: var(--accent);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   transition: transform .3s ease, color .3s ease;
 }
 
-.card:hover .project-title i {
-  transform: scale(1.16);
+.project-title span {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.projects .card p {
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+.projects .tags {
+  min-height: 2.45rem;
+  max-height: 2.45rem;
+  align-content: start;
+  align-items: start;
+  overflow: hidden;
+}
+
+.projects .links {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  min-height: 1.5rem;
+}
+
+.projects .links:empty {
+  visibility: hidden;
+}
+
+.projects .links a {
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+.projects .card:hover .project-title i {
+  transform: translateY(-2px) scale(1.08);
   color: var(--hi);
 }
 
-.contact-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .65rem;
+@media (max-width: 1100px) {
+  .projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.contact-link i {
-  width: 1.15rem;
-  text-align: center;
-  font-size: 1.08rem;
-  transition: transform .25s ease;
-}
-
-.contact-link:hover i {
-  transform: translateY(-2px);
+@media (max-width: 860px) {
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 370px;
+  }
 }
 
 @media (max-width: 600px) {
-  #contact .contact-link {
-    justify-content: center;
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 350px;
   }
+
+  .projects .card {
+    padding: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-animate {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+}
+
+/* Keep project filters working with the fixed-height grid layout. */
+.projects .card.hide {
+  display: none;
 }

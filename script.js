@@ -94,43 +94,41 @@
   }
 
   /* =========================
-     REPEATABLE STAGGERED SCROLL ANIMATIONS
+     SLOW, REPEATABLE STAGGERED SCROLL ANIMATIONS
   ========================= */
-  // Animate the About Me heading and paragraphs separately so they reveal in sequence.
+  // Reveal About Me content item by item instead of animating the whole section.
   const aboutSection = $('#about');
   if (aboutSection) {
     aboutSection.classList.remove('reveal');
-    const aboutTitle = $('.title', aboutSection);
-    aboutTitle?.classList.add('reveal');
+    $('.title', aboutSection)?.classList.add('reveal');
     $$('.about-grid p', aboutSection).forEach(p => p.classList.add('reveal'));
   }
 
-  // Skills and Education already have .reveal in the HTML.
-  // Project cards are added here because they do not need extra HTML classes.
+  // Include project cards; other sections already mark their items with .reveal.
   const revealElements = $$('.reveal, .projects .card');
 
   revealElements.forEach(el => {
     el.classList.add('scroll-animate');
 
-    // Stagger items according to their order inside their own container.
+    // Calculate the order within each section/grid, so each item enters in sequence.
     const siblings = [...el.parentElement.children];
     const index = siblings.indexOf(el);
-    el.style.setProperty('--delay', `${index * 130}ms`);
+    el.style.setProperty('--reveal-delay', `${index * 230}ms`);
   });
 
   if ('IntersectionObserver' in window && !reduce) {
     const scrollObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          // Reveal when the item enters the viewport.
           entry.target.classList.add('visible');
         } else {
-          // Reset after it leaves, allowing the animation to replay on return.
+          // Reset when out of view so the animation can play again on the next visit.
           entry.target.classList.remove('visible');
         }
       });
     }, {
-      threshold: 0.12
+      threshold: 0.16,
+      rootMargin: '0px 0px -8% 0px'
     });
 
     revealElements.forEach(el => scrollObserver.observe(el));
