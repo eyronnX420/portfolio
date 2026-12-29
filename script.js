@@ -113,7 +113,7 @@
     // Calculate the order within each section/grid, so each item enters in sequence.
     const siblings = [...el.parentElement.children];
     const index = siblings.indexOf(el);
-    el.style.setProperty('--reveal-delay', `${index * 230}ms`);
+    el.style.setProperty('--reveal-delay', `${Math.min(index, 3) * 260}ms`);
   });
 
   if ('IntersectionObserver' in window && !reduce) {

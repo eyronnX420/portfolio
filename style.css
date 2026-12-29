@@ -314,3 +314,33 @@ section{padding:4rem 5vw}
 .projects .card.hide {
   display: none;
 }
+
+/* V3: compact section spacing and balanced four-column skills */
+main section:not(.hero) { padding-block: 2.75rem; }
+.hero { min-height: min(72vh, 720px); padding-block: 2.5rem; }
+.title { margin-bottom: 1.5rem; }
+.skills { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; max-width: none; }
+.skill { min-width: 0; min-height: 92px; padding: 1rem 1.2rem; }
+.skill h3, .skill p { min-width: 0; overflow-wrap: anywhere; }
+.about-grid { max-width: none; gap: 2rem; }
+.projects .card { height: auto; min-height: 350px; }
+.projects { grid-auto-rows: auto; }
+@media (max-width: 860px) {
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { min-height: auto; }
+}
+@media (max-width: 600px) {
+  main section:not(.hero) { padding-block: 2rem; }
+  .hero { padding-block: 2rem; }
+  .about-grid { gap: .85rem; }
+  .skill { padding: .85rem; }
+  .projects .card { min-height: 330px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-animate {
+    translate: 0 16px;
+    transition: opacity 1.6s ease, translate 1.6s cubic-bezier(.2,.7,.2,1);
+    transition-delay: 0ms;
+  }
+  .scroll-animate.visible { translate: 0 0; transition-delay: var(--reveal-delay, 0ms); }
+}
