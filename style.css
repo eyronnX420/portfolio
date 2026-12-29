@@ -138,3 +138,78 @@ section{padding:4rem 5vw}
 .reveal,.name span,.hero h2,.hero .lead,.hero .btns{opacity:1;transform:none}
 .title::after{transform:scaleX(1)}
 #particleCanvas{display:none}}
+/* ===== PREMIUM SCROLL ANIMATIONS ===== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .scroll-animate {
+    opacity: 0;
+    translate: 0 40px;
+    transition:
+      opacity .8s ease,
+      translate .8s cubic-bezier(.2,.8,.2,1),
+      scale .8s ease;
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .scroll-animate.visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  /* ABOUT ME */
+
+  #about.scroll-animate {
+    translate: -50px 0;
+  }
+
+  #about.scroll-animate.visible {
+    translate: 0 0;
+  }
+
+  /* SKILLS */
+
+  .skill.scroll-animate {
+    translate: 0 35px;
+    scale: .92;
+  }
+
+  .skill.scroll-animate.visible {
+    translate: 0 0;
+    scale: 1;
+  }
+
+  /* PROJECTS */
+
+  .card.scroll-animate {
+    translate: 0 45px;
+    scale: .95;
+  }
+
+  .card.scroll-animate.visible {
+    translate: 0 0;
+    scale: 1;
+  }
+
+  /* EDUCATION */
+
+  .step.scroll-animate {
+    translate: -40px 0;
+  }
+
+  .step.scroll-animate.visible {
+    translate: 0 0;
+  }
+
+  /* CONTACT */
+
+  #contact.scroll-animate {
+    translate: 0 40px;
+  }
+
+  #contact.scroll-animate.visible {
+    translate: 0 0;
+  }
+
+}
