@@ -112,7 +112,7 @@
     const ctx = canvas.getContext('2d');
     if (ctx) {
       let width = 0, height = 0, particles = [], raf = 0;
-      const colors = ['190, 193, 200', '235, 236, 239', '125, 129, 137'];
+      const colors = ['56, 189, 248', '125, 211, 252', '157, 167, 179'];
       const dark = () => root.dataset.theme !== 'light';
       const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -139,7 +139,7 @@
             const q = particles[j], d = Math.hypot(p.x - q.x, p.y - q.y);
             if (d < maxDist) {
               ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = `rgba(${d0 ? '175,179,187' : '70,73,80'},${(1 - d / maxDist) * (d0 ? .12 : .2)})`;
+              ctx.strokeStyle = `rgba(${d0 ? '56,189,248' : '70,73,80'},${(1 - d / maxDist) * (d0 ? .12 : .2)})`;
               ctx.lineWidth = .7; ctx.stroke();
             }
           }
