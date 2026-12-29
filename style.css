@@ -344,3 +344,85 @@ main section:not(.hero) { padding-block: 2.75rem; }
   }
   .scroll-animate.visible { translate: 0 0; transition-delay: var(--reveal-delay, 0ms); }
 }
+
+
+/* =====================================
+   V4 FIX: FORCE EXACTLY FOUR SKILLS PER ROW
+   This high-specificity rule overrides the earlier auto-fit grid.
+===================================== */
+#skills .skills {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-flow: row;
+  grid-auto-rows: 116px;
+  align-items: stretch;
+  gap: 1rem;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0;
+}
+
+#skills .skill {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: .85rem;
+  row-gap: .2rem;
+  width: 100%;
+  height: 116px;
+  min-height: 116px;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+}
+
+#skills .skill img {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+#skills .skill h3 {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#skills .skill p {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  margin: 0;
+  font-size: .78rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  #skills .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 112px;
+    max-width: 680px;
+  }
+  #skills .skill { height: 112px; min-height: 112px; }
+}
+
+@media (max-width: 420px) {
+  #skills .skills { gap: .7rem; }
+  #skills .skill {
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: .55rem;
+    padding: .8rem;
+  }
+  #skills .skill img { width: 34px; height: 34px; }
+  #skills .skill h3 { font-size: .9rem; }
+  #skills .skill p { font-size: .7rem; }
+}
