@@ -105,57 +105,56 @@
 
 
   /* =========================
-     REPEATABLE SCROLL ANIMATIONS
-  ========================= */
+   STAGGERED SCROLL ANIMATIONS
+========================= */
 
-  const revealElements = $$('.reveal, .projects .card');
+// Animate About Me paragraphs individually.
+const aboutSection = $('#about');
 
-  // Add animation classes and stagger delays.
-  revealElements.forEach(el => {
-    el.classList.add('scroll-animate');
+if (aboutSection) {
+  aboutSection.classList.remove('reveal');
 
-    // Stagger skill, project, and education cards.
-    if (
-      el.classList.contains('skill') ||
-      el.classList.contains('card') ||
-      el.classList.contains('step')
-    ) {
-      const siblings = [...el.parentElement.children];
-      const index = siblings.indexOf(el);
+  $$('#about .about-grid p').forEach(p => {
+    p.classList.add('reveal');
+  });
+}
 
-      el.style.setProperty('--delay', `${index * 100}ms`);
-    }
+const revealElements = $$('.reveal, .projects .card');
+
+revealElements.forEach(el => {
+  el.classList.add('scroll-animate');
+
+  // Calculate position within its group.
+  const siblings = [...el.parentElement.children];
+  const index = siblings.indexOf(el);
+
+  // Each item appears 130ms after the previous one.
+  el.style.setProperty('--delay', `${index * 130}ms`);
+});
+
+if ('IntersectionObserver' in window && !reduce) {
+
+  const scrollObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      } else {
+        entry.target.classList.remove('visible');
+      }
+    });
+  }, {
+    threshold: 0.12
   });
 
-  if ('IntersectionObserver' in window && !reduce) {
+  revealElements.forEach(el => {
+    scrollObserver.observe(el);
+  });
 
-    const scrollObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            // Show animation when entering the screen.
-            entry.target.classList.add('visible');
-          } else {
-            // Reset animation when leaving the screen.
-            entry.target.classList.remove('visible');
-          }
-        });
-      },
-      {
-        threshold: 0.12
-      }
-    );
-
-    revealElements.forEach(el => {
-      scrollObserver.observe(el);
-    });
-
-  } else {
-    // Show everything when animations are unavailable or disabled.
-    revealElements.forEach(el => {
-      el.classList.add('visible');
-    });
-  }
+} else {
+  revealElements.forEach(el => {
+    el.classList.add('visible');
+  });
+}
 
 
   /* =========================
