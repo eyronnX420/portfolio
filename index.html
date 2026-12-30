@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -25,6 +25,7 @@
 <a href="#about">About</a>
 <a href="#skills">Skills</a>
 <a href="#projects">Projects</a>
+<a href="#experience">Experience</a>
 <a href="#education">Education</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -97,6 +98,14 @@
 <article class="card" data-cat="web">
 <span class="project-kicker">Personal project</span>
 <h3 class="project-title"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i><span>Valorant Training Aim</span></h3>
+<div class="project-gallery" aria-label="Valorant Training Aim screenshots">
+  <a class="project-shot project-shot-main" href="assets/valorant-training-gameplay.webp" target="_blank" rel="noopener" aria-label="Open gameplay screenshot">
+    <img src="assets/valorant-training-gameplay.webp" alt="Gameplay screenshot showing the 3D training arena, weapon, targets, and performance HUD" width="1600" height="795" loading="lazy">
+  </a>
+  <a class="project-shot project-shot-inset" href="assets/valorant-training-menu.webp" target="_blank" rel="noopener" aria-label="Open game menu screenshot">
+    <img src="assets/valorant-training-menu.webp" alt="Start Training Aim menu screen" width="1600" height="788" loading="lazy">
+  </a>
+</div>
 <p>A browser-based 3D aim trainer with multiple weapons, accuracy statistics and customizable sessions.</p>
 <div class="tags"><span>JavaScript</span><span>Three.js</span><span>HTML</span><span>CSS</span></div>
 <div class="links"><a href="https://eyronnx420.github.io/Valorant-Training-Aim/" target="_blank" rel="noopener">Play game</a><a href="https://github.com/eyronnX420/Valorant-Training-Aim" target="_blank" rel="noopener">View code</a></div>
@@ -129,6 +138,31 @@
 <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
 <div class="links"><a href="https://github.com/eyronnX420/webdev-week1-Nidea" target="_blank" rel="noopener">View project</a></div>
 </article>
+</div>
+</section>
+<section id="experience">
+<h2 class="title reveal">Work Experience</h2>
+<div class="experience-grid">
+  <article class="experience-card reveal">
+    <div class="experience-heading">
+      <span class="experience-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span>
+      <span class="experience-date">2025</span>
+    </div>
+    <h3>GIP Data Entry / Records Assistant</h3>
+    <p class="experience-org">Government Internship Program · Municipal Police Station</p>
+    <p>Assisted with data entry for accident-related records, including encoding names and basic incident information for station records.</p>
+    <div class="tags"><span>Data Entry</span><span>Record Keeping</span><span>Accuracy</span></div>
+  </article>
+  <article class="experience-card reveal">
+    <div class="experience-heading">
+      <span class="experience-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
+      <span class="experience-date">Present</span>
+    </div>
+    <h3>Remote Client Messaging &amp; Intake Coordination Assistant</h3>
+    <p class="experience-org">Remote support for a U.S.-based virtual assistant · Colorado, USA</p>
+    <p>Send text messages to prospective clients to help coordinate therapy and psychology intake appointments, including confirming whether they prefer virtual or in-person appointments. The virtual assistant handles phone calls.</p>
+    <div class="tags"><span>Client Communication</span><span>Appointment Coordination</span><span>Remote Support</span></div>
+  </article>
 </div>
 </section>
 <section id="education">
@@ -164,6 +198,6 @@
 </main>
 <footer>© 2026 Aron Nidea. All Rights Reserved.</footer>
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
