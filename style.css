@@ -1113,3 +1113,28 @@ body.gallery-open {
     gap: .55rem;
   }
 }
+
+
+/* =====================================
+   V10: NINTH SKILL CARD CENTERED
+   Keep the first eight skills in a 4 + 4 grid.
+===================================== */
+#skills .skill.supabase-skill {
+  grid-column: 2 / span 2;
+  width: calc((100% - 1rem) / 2);
+  justify-self: center;
+}
+
+@media (max-width: 860px) {
+  #skills .skill.supabase-skill {
+    grid-column: 1 / -1;
+    width: calc((100% - 1rem) / 2);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 420px) {
+  #skills .skill.supabase-skill {
+    width: calc((100% - .7rem) / 2);
+  }
+}
