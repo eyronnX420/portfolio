@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -86,29 +86,31 @@
 <h3 class="project-title"><i class="fa-solid fa-building" aria-hidden="true"></i><span>Makati Home Ville</span></h3>
 <p>A community management system with emergency alerts, announcements, resident complaints, facility reservations and role-based access.</p>
 <div class="tags"><span>Laravel</span><span>PHP</span><span>PostgreSQL</span></div>
-<div class="links"><a href="https://github.com/AnthonyBaldoza/Makati-Home-Ville-Capstone" target="_blank" rel="noopener">View code</a></div>
+<div class="links">
+<button class="project-view-btn" type="button" data-gallery="makati-home-ville"><i class="fa-regular fa-images" aria-hidden="true"></i><span>View Project</span></button>
+<a href="https://github.com/AnthonyBaldoza/Makati-Home-Ville-Capstone" target="_blank" rel="noopener">View code</a>
+</div>
 </article>
 <article class="card" data-cat="web database">
 <span class="project-kicker is-empty" aria-hidden="true"></span>
 <h3 class="project-title"><i class="fa-solid fa-house" aria-hidden="true"></i><span>BoardingFinder</span></h3>
 <p>A boarding house locator for comparing properties by location and budget, with filters, photos, an interactive map and listing management.</p>
 <div class="tags"><span>Laravel</span><span>PHP</span><span>SQLite</span></div>
-<div class="links"><a href="https://github.com/eyronnX420/BoardingFinder" target="_blank" rel="noopener">View code</a></div>
+<div class="links">
+<button class="project-view-btn" type="button" data-gallery="boardingfinder"><i class="fa-regular fa-images" aria-hidden="true"></i><span>View Project</span></button>
+<a href="https://github.com/eyronnX420/BoardingFinder" target="_blank" rel="noopener">View code</a>
+</div>
 </article>
 <article class="card" data-cat="web">
 <span class="project-kicker">Personal project</span>
 <h3 class="project-title"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i><span>Valorant Training Aim</span></h3>
-<div class="project-gallery" aria-label="Valorant Training Aim screenshots">
-  <a class="project-shot project-shot-main" href="assets/valorant-training-gameplay.webp" target="_blank" rel="noopener" aria-label="Open gameplay screenshot">
-    <img src="assets/valorant-training-gameplay.webp" alt="Gameplay screenshot showing the 3D training arena, weapon, targets, and performance HUD" width="1600" height="795" loading="lazy">
-  </a>
-  <a class="project-shot project-shot-inset" href="assets/valorant-training-menu.webp" target="_blank" rel="noopener" aria-label="Open game menu screenshot">
-    <img src="assets/valorant-training-menu.webp" alt="Start Training Aim menu screen" width="1600" height="788" loading="lazy">
-  </a>
-</div>
 <p>A browser-based 3D aim trainer with multiple weapons, accuracy statistics and customizable sessions.</p>
 <div class="tags"><span>JavaScript</span><span>Three.js</span><span>HTML</span><span>CSS</span></div>
-<div class="links"><a href="https://eyronnx420.github.io/Valorant-Training-Aim/" target="_blank" rel="noopener">Play game</a><a href="https://github.com/eyronnX420/Valorant-Training-Aim" target="_blank" rel="noopener">View code</a></div>
+<div class="links">
+<button class="project-view-btn" type="button" data-gallery="valorant-training-aim"><i class="fa-regular fa-images" aria-hidden="true"></i><span>View Project</span></button>
+<a href="https://eyronnx420.github.io/Valorant-Training-Aim/" target="_blank" rel="noopener">Play game</a>
+<a href="https://github.com/eyronnX420/Valorant-Training-Aim" target="_blank" rel="noopener">View code</a>
+</div>
 </article>
 <article class="card" data-cat="database">
 <span class="project-kicker is-empty" aria-hidden="true"></span>
@@ -129,7 +131,9 @@
 <h3 class="project-title"><i class="fa-solid fa-eye" aria-hidden="true"></i><span>YOLOv5 Object Detection</span></h3>
 <p>An object detection project using Python and YOLOv5 to detect objects through images and camera input.</p>
 <div class="tags"><span>Python</span><span>YOLOv5</span><span>AI</span></div>
-<div class="links" aria-hidden="true"></div>
+<div class="links">
+<button class="project-view-btn" type="button" data-gallery="yolov5-object-detection"><i class="fa-regular fa-images" aria-hidden="true"></i><span>View Project</span></button>
+</div>
 </article>
 <article class="card" data-cat="web">
 <span class="project-kicker is-empty" aria-hidden="true"></span>
@@ -206,8 +210,40 @@
 </div>
 </section>
 </main>
+
+<!-- Project gallery modal: screenshots are loaded only after clicking View Project. -->
+<div class="gallery-modal" id="galleryModal" aria-hidden="true" hidden>
+  <div class="gallery-backdrop" data-gallery-close></div>
+  <section class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="galleryTitle" tabindex="-1">
+    <header class="gallery-header">
+      <div class="gallery-heading">
+        <span class="gallery-eyebrow">PROJECT PREVIEW</span>
+        <h2 id="galleryTitle">Project</h2>
+      </div>
+      <button class="gallery-close" type="button" data-gallery-close aria-label="Close project gallery">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="gallery-stage">
+      <button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="Previous image">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <img class="gallery-image" id="galleryImage" src="" alt="">
+      <button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="Next image">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="gallery-meta">
+      <p id="galleryCaption" aria-live="polite"></p>
+      <span id="galleryCounter">1 / 1</span>
+    </div>
+    <div class="gallery-thumbnails" id="galleryThumbnails" aria-label="Choose project screenshot"></div>
+    <p class="gallery-hint">Use the arrow keys to browse · Press Esc to close</p>
+  </section>
+</div>
+
 <footer>© 2026 Aron Nidea. All Rights Reserved.</footer>
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>

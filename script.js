@@ -214,6 +214,224 @@
   });
 
   /* =========================
+     PROJECT SCREENSHOT GALLERIES
+     Images load only after clicking "View Project".
+  ========================= */
+  const projectGalleries = {
+    'makati-home-ville': {
+      title: 'Makati Home Ville',
+      images: [
+        {
+          src: 'assets/makati-home-ville-homepage.webp',
+          alt: 'Makati Home Ville public homepage showing the community portal introduction and navigation.',
+          caption: 'Public homepage'
+        },
+        {
+          src: 'assets/makati-home-ville-admin-dashboard.webp',
+          alt: 'Makati Home Ville HOA admin dashboard showing complaints, reservations, residents, and announcements.',
+          caption: 'HOA admin dashboard'
+        }
+      ]
+    },
+    boardingfinder: {
+      title: 'BoardingFinder',
+      images: [
+        {
+          src: 'assets/boardingfinder-homepage.webp',
+          alt: 'BoardingFinder landing page introducing the boarding house locator.',
+          caption: 'Landing page'
+        },
+        {
+          src: 'assets/boardingfinder-search-map.webp',
+          alt: 'BoardingFinder property search page with filters and an interactive map.',
+          caption: 'Property search and map'
+        },
+        {
+          src: 'assets/boardingfinder-admin-dashboard.webp',
+          alt: 'BoardingFinder admin dashboard showing listing statistics and property management.',
+          caption: 'Admin dashboard'
+        }
+      ]
+    },
+    'valorant-training-aim': {
+      title: 'Valorant Training Aim',
+      images: [
+        {
+          src: 'assets/valorant-training-gameplay.webp',
+          alt: 'Gameplay screenshot showing the 3D training arena, weapon, targets, and performance HUD.',
+          caption: '3D aim training gameplay'
+        },
+        {
+          src: 'assets/valorant-training-menu.webp',
+          alt: 'Valorant Training Aim start menu with Play Training, Settings, and Fullscreen options.',
+          caption: 'Game start menu'
+        }
+      ]
+    },
+    'yolov5-object-detection': {
+      title: 'YOLOv5 Object Detection',
+      images: [
+        {
+          src: 'assets/yolov5-shoe-detection.webp',
+          alt: 'YOLOv5 object detection running on a camera feed with a bounding box around a shoe.',
+          caption: 'Shoe detection'
+        },
+        {
+          src: 'assets/yolov5-person-phone-detection.webp',
+          alt: 'YOLOv5 object detection showing bounding boxes for a person and a cellphone.',
+          caption: 'Person and cellphone detection'
+        }
+      ]
+    }
+  };
+
+  const galleryModal = $('#galleryModal');
+  const galleryPanel = $('.gallery-panel', galleryModal || document);
+  const galleryTitle = $('#galleryTitle');
+  const galleryImage = $('#galleryImage');
+  const galleryCaption = $('#galleryCaption');
+  const galleryCounter = $('#galleryCounter');
+  const galleryThumbnails = $('#galleryThumbnails');
+  const galleryPrev = $('#galleryPrev');
+  const galleryNext = $('#galleryNext');
+  const galleryClose = $('.gallery-close', galleryModal || document);
+
+  let activeGallery = null;
+  let activeGalleryIndex = 0;
+  let lastGalleryTrigger = null;
+  let galleryCloseTimer = null;
+
+  const renderGalleryImage = () => {
+    if (!activeGallery || !galleryImage) return;
+
+    const image = activeGallery.images[activeGalleryIndex];
+    galleryImage.classList.add('is-switching');
+    galleryImage.src = image.src;
+    galleryImage.alt = image.alt;
+    galleryCaption.textContent = image.caption;
+    galleryCounter.textContent = `${activeGalleryIndex + 1} / ${activeGallery.images.length}`;
+
+    [...galleryThumbnails.children].forEach((thumbnail, index) => {
+      const selected = index === activeGalleryIndex;
+      thumbnail.classList.toggle('active', selected);
+      thumbnail.setAttribute('aria-current', selected ? 'true' : 'false');
+    });
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => galleryImage.classList.remove('is-switching'));
+    });
+  };
+
+  const moveGallery = direction => {
+    if (!activeGallery) return;
+    const total = activeGallery.images.length;
+    activeGalleryIndex = (activeGalleryIndex + direction + total) % total;
+    renderGalleryImage();
+  };
+
+  const openGallery = (galleryId, trigger) => {
+    const gallery = projectGalleries[galleryId];
+    if (!gallery || !galleryModal) return;
+
+    window.clearTimeout(galleryCloseTimer);
+    activeGallery = gallery;
+    activeGalleryIndex = 0;
+    lastGalleryTrigger = trigger;
+
+    galleryTitle.textContent = gallery.title;
+    galleryThumbnails.replaceChildren();
+
+    gallery.images.forEach((image, index) => {
+      const thumbnail = document.createElement('button');
+      thumbnail.type = 'button';
+      thumbnail.className = 'gallery-thumbnail';
+      thumbnail.setAttribute('aria-label', `Show image ${index + 1}: ${image.caption}`);
+      thumbnail.setAttribute('aria-current', index === 0 ? 'true' : 'false');
+
+      const thumbnailImage = document.createElement('img');
+      thumbnailImage.src = image.src;
+      thumbnailImage.alt = '';
+      thumbnailImage.loading = 'lazy';
+      thumbnail.appendChild(thumbnailImage);
+      thumbnail.addEventListener('click', () => {
+        activeGalleryIndex = index;
+        renderGalleryImage();
+      });
+      galleryThumbnails.appendChild(thumbnail);
+    });
+
+    renderGalleryImage();
+    galleryModal.hidden = false;
+    galleryModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('gallery-open');
+
+    requestAnimationFrame(() => {
+      galleryModal.classList.add('is-open');
+      galleryClose?.focus();
+    });
+  };
+
+  const closeGallery = () => {
+    if (!galleryModal || galleryModal.hidden) return;
+
+    galleryModal.classList.remove('is-open');
+    galleryModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('gallery-open');
+
+    galleryCloseTimer = window.setTimeout(() => {
+      galleryModal.hidden = true;
+      galleryImage.removeAttribute('src');
+      galleryImage.alt = '';
+      galleryThumbnails.replaceChildren();
+      activeGallery = null;
+    }, 280);
+
+    lastGalleryTrigger?.focus();
+  };
+
+  if (galleryModal) {
+    $$('[data-gallery]').forEach(button => {
+      button.addEventListener('click', () => {
+        openGallery(button.dataset.gallery, button);
+      });
+    });
+
+    galleryModal.addEventListener('click', event => {
+      if (event.target.closest('[data-gallery-close]')) closeGallery();
+    });
+
+    galleryPrev?.addEventListener('click', () => moveGallery(-1));
+    galleryNext?.addEventListener('click', () => moveGallery(1));
+
+    document.addEventListener('keydown', event => {
+      if (galleryModal.hidden) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeGallery();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        moveGallery(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveGallery(1);
+      } else if (event.key === 'Tab' && galleryPanel) {
+        const focusable = [...galleryPanel.querySelectorAll('button:not([disabled])')];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    });
+  }
+
+  /* =========================
      3D TILT ON PROJECT CARDS
   ========================= */
   if (!reduce && matchMedia('(hover:hover)').matches) {

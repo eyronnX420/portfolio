@@ -643,3 +643,339 @@ main section:not(.hero) { padding-block: 2.75rem; }
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* =====================================
+   V7: ON-DEMAND PROJECT GALLERY
+   Project screenshots stay hidden until View Project is clicked.
+===================================== */
+.projects .links {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+}
+
+.project-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 34px;
+  padding: .38rem .72rem;
+  border: 1px solid var(--hi);
+  border-radius: 8px;
+  background: rgba(56, 189, 248, .08);
+  color: var(--accent);
+  font: 600 .82rem var(--head);
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.project-view-btn i {
+  font-size: .85rem;
+}
+
+.project-view-btn:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(56, 189, 248, .18);
+}
+
+.project-view-btn:active {
+  transform: translateY(0);
+}
+
+/* Keep project cards balanced now that screenshots are not embedded in cards. */
+.projects {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.projects .card {
+  min-height: 380px;
+}
+
+@media (max-width: 860px) {
+  .projects .card {
+    min-height: 370px;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects .card {
+    min-height: 340px;
+  }
+}
+
+/* Modal overlay and animated panel */
+.gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: clamp(.65rem, 2.5vw, 2rem);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .28s ease, visibility .28s ease;
+}
+
+.gallery-modal[hidden] {
+  display: none !important;
+}
+
+.gallery-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gallery-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 7, 13, .86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.gallery-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  width: min(1080px, 100%);
+  max-width: 100%;
+  max-height: 92vh;
+  margin: 0;
+  padding: clamp(.85rem, 2vw, 1.35rem);
+  overflow: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--hi);
+  border-radius: 16px;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .5);
+  opacity: 0;
+  transform: translateY(18px) scale(.975);
+  transition: opacity .32s ease, transform .38s cubic-bezier(.2, .75, .25, 1);
+}
+
+.gallery-modal.is-open .gallery-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.gallery-heading {
+  min-width: 0;
+}
+
+.gallery-eyebrow {
+  display: block;
+  margin-bottom: .12rem;
+  color: var(--accent);
+  font: 500 .67rem var(--mono);
+  letter-spacing: .14em;
+}
+
+.gallery-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+  line-height: 1.25;
+}
+
+.gallery-close,
+.gallery-nav {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .06);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.gallery-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.gallery-close:hover,
+.gallery-nav:hover {
+  border-color: var(--hi);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.gallery-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: min(64vh, 670px);
+  min-height: 230px;
+  overflow: hidden;
+  background: var(--editor);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.gallery-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity .24s ease, transform .3s ease;
+}
+
+.gallery-image.is-switching {
+  opacity: 0;
+  transform: scale(.985);
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(8, 14, 23, .78);
+  border-color: rgba(255, 255, 255, .2);
+  color: #fff;
+  transform: translateY(-50%);
+}
+
+.gallery-nav:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.gallery-prev { left: 12px; }
+.gallery-next { right: 12px; }
+
+.gallery-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 1.3rem;
+}
+
+.gallery-meta p {
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.gallery-meta span {
+  color: var(--muted);
+  font: 500 .75rem var(--mono);
+  white-space: nowrap;
+}
+
+.gallery-thumbnails {
+  display: flex;
+  gap: .6rem;
+  width: 100%;
+  padding: .1rem .1rem .35rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.gallery-thumbnail {
+  flex: 0 0 104px;
+  width: 104px;
+  height: 64px;
+  padding: 3px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--editor);
+  opacity: .62;
+  cursor: pointer;
+  transition: opacity .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.gallery-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.gallery-thumbnail:hover {
+  opacity: .9;
+  transform: translateY(-2px);
+}
+
+.gallery-thumbnail.active,
+.gallery-thumbnail[aria-current="true"] {
+  border: 2px solid var(--hi);
+  opacity: 1;
+}
+
+.gallery-hint {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+  font: 400 .68rem var(--mono);
+}
+
+body.gallery-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .gallery-modal {
+    padding: .5rem;
+  }
+
+  .gallery-panel {
+    gap: .65rem;
+    max-height: 94vh;
+    border-radius: 12px;
+  }
+
+  .gallery-stage {
+    height: 54vh;
+    min-height: 190px;
+  }
+
+  .gallery-nav {
+    width: 36px;
+    height: 36px;
+  }
+
+  .gallery-prev { left: 7px; }
+  .gallery-next { right: 7px; }
+
+  .gallery-thumbnail {
+    flex-basis: 84px;
+    width: 84px;
+    height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-modal,
+  .gallery-panel,
+  .gallery-image,
+  .gallery-thumbnail,
+  .project-view-btn {
+    transition: none !important;
+  }
+}
