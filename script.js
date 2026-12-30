@@ -5,22 +5,10 @@
   const root = document.documentElement;
 
   /* =========================
-     THEME
+     FIXED DARK THEME
+     Light/dark switching has been removed.
   ========================= */
-  try {
-    root.dataset.theme = localStorage.getItem('theme') || 'dark';
-  } catch (e) {
-    root.dataset.theme = 'dark';
-  }
-
-  const themeBtn = $('#themeBtn');
-  themeBtn?.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch (e) {}
-  });
+  root.dataset.theme = 'dark';
 
   /* =========================
      MOBILE MENU
