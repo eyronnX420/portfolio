@@ -1,25 +1,51 @@
-# portfolio
-Personal portfolio website of Aron Nidea
+# Aron Nidea | Portfolio
 
-- Project screenshots are no longer shown directly inside the project cards.
-- Click "View Project" to open an animated screenshot gallery.
-- Gallery supports previous/next buttons, thumbnail navigation, arrow keys, Escape to close, and clicking the backdrop to close.
-- Added galleries for Makati Home Ville, BoardingFinder, Valorant Training Aim, and YOLOv5 Object Detection.
-- Existing work experience, education, skills, project descriptions, links, theme toggle, filters, and scroll animations are retained.
+Personal portfolio website of Aron Nidea, a BSIT student focused on web development and databases.
 
-GITHUB WEBSITE UPDATE
-1. Extract this ZIP.
-2. In the repository root, replace index.html, style.css, and script.js.
-3. Open the existing assets folder in GitHub and upload the seven new screenshots listed below.
-4. Keep the two existing Valorant Training Aim images in assets; this ZIP also contains copies of them for a complete local package.
-5. Keep your existing profile.jpg and Aron_Nidea_Resume.pdf in the repository root. They are referenced by index.html but are not included in this ZIP.
-6. Commit the changes. GitHub Pages will redeploy automatically.
+**Live site:** https://eyronnx420.github.io/portfolio/
 
-SEVEN NEW ASSETS TO ADD TO YOUR EXISTING assets FOLDER
-- makati-home-ville-homepage.webp
-- makati-home-ville-admin-dashboard.webp
-- boardingfinder-homepage.webp
-- boardingfinder-search-map.webp
-- boardingfinder-admin-dashboard.webp
-- yolov5-shoe-detection.webp
-- yolov5-person-phone-detection.webp
+## Features
+
+- Project screenshot galleries with thumbnail, button and keyboard navigation
+- Project filtering by category
+- Theme toggle and scroll animations
+- Downloadable resume
+
+## Featured Projects
+
+| Project | Description | Links |
+| --- | --- | --- |
+| Makati Home Ville | Community management system (group capstone, front-end role) | [Code](https://github.com/AnthonyBaldoza/Makati-Home-Ville-Capstone) |
+| BoardingFinder | Boarding house locator with filters and an interactive map | [Code](https://github.com/eyronnX420/BoardingFinder) |
+| Valorant-Inspired Aim Trainer | Browser-based 3D aim trainer | [Play](https://eyronnx420.github.io/Valorant-Training-Aim/) · [Code](https://github.com/eyronnX420/Valorant-Training-Aim) |
+| YOLOv5 Object Detection | Object detection from images and camera input | Screenshots on the live site |
+
+## Built With
+
+HTML, CSS and JavaScript, hosted on GitHub Pages.
+
+## Project Structure
+
+```
+portfolio/
+├── assets/                  # Project screenshots
+├── index.html               # Page content
+├── style.css                # Styles
+├── script.js                # Interactions and galleries
+├── profile.jpg
+└── Aron_Nidea_Resume.pdf
+```
+
+## Run Locally
+
+```bash
+git clone https://github.com/eyronnX420/portfolio.git
+cd portfolio
+```
+
+Then open `index.html` in your browser. An internet connection is needed for externally hosted icons.
+
+## Contact
+
+- GitHub: [eyronnX420](https://github.com/eyronnX420)
+- Email: aronnidea5@gmail.com
