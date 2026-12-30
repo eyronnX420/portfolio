@@ -242,7 +242,7 @@
       ]
     },
     'valorant-training-aim': {
-      title: 'Valorant Training Aim',
+      title: 'Valorant-Inspired Aim Trainer',
       images: [
         {
           src: 'assets/valorant-training-gameplay.webp',
