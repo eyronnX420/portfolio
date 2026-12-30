@@ -618,3 +618,28 @@ main section:not(.hero) { padding-block: 2.75rem; }
     padding: 1.2rem;
   }
 }
+
+
+/* =====================================
+   THREE-COLUMN WORK EXPERIENCE LAYOUT
+===================================== */
+.experience-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.experience-card {
+  min-height: 315px;
+}
+
+@media (max-width: 1000px) {
+  .experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .experience-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
