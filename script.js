@@ -5,10 +5,10 @@
   const root = document.documentElement;
 
   /* =========================
-     FIXED DARK THEME
+     FIXED LIGHT THEME
      Light/dark switching has been removed.
   ========================= */
-  root.dataset.theme = 'dark';
+  root.dataset.theme = 'light';
 
   /* =========================
      MOBILE MENU
