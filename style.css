@@ -1138,3 +1138,7 @@ body.gallery-open {
     width: calc((100% - .7rem) / 2);
   }
 }
+
+.story{margin:.75rem 0;text-align:left}
+.story summary{cursor:pointer;font-weight:600}
+.story p{margin:.5rem 0;font-size:.9rem}
